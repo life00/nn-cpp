@@ -7,3 +7,4 @@
 - [x] whole run under 600 s, test on aura
 - [x] explain and modify any line live
 - [x] include derivation
+- [ ] interactive demo
