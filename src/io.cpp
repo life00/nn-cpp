@@ -59,7 +59,7 @@ bool Dataset::load_targets(const std::string &path) {
     const long v = strtol(line.c_str(), &end, 10);
     while (*end == '\r')
       ++end;
-    if (end == line.c_str() || *end != '\0' || v < 0 || v > 9)
+    if (end == line.c_str() || *end != '\0' || v < 0)
       return fail(path + ":" + std::to_string(labels.size() + 1) +
                   ": bad label");
     labels.push_back(size_t(v));

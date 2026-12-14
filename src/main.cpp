@@ -27,19 +27,20 @@ struct Config {
 int main() {
   Config cfg = Config{
       // data parameters
-      .train_pixels = "data/fashion_mnist_train_vectors.csv",
-      .train_labels = "data/fashion_mnist_train_labels.csv",
-      .test_pixels = "data/fashion_mnist_test_vectors.csv",
+      // fashion-mnist: data/fashion_mnist_*.csv, widths {784, 128, 10}
+      .train_pixels = "data/quickdraw_train_vectors.csv",
+      .train_labels = "data/quickdraw_train_labels.csv",
+      .test_pixels = "data/quickdraw_test_vectors.csv",
       .train_predictions = "train_predictions.csv",
       .test_predictions = "test_predictions.csv",
       .weights = "weights.txt",
       .val_share = 0.0f,
       // training parameters
       .seed = 42,
-      .epochs = 50,
+      .epochs = 30,
       .batch_size = 32,
       .epsilon = 0.5f,
-      .widths = {784, 128, 10},
+      .widths = {784, 128, 15},
       .acts = {Act::relu, Act::sigmoid},
   };
 
@@ -66,7 +67,8 @@ int main() {
   // data validation
   if (train.features().front().size() != cfg.widths.front() ||
       test.features().front().size() != cfg.widths.front() ||
-      cfg.widths.back() != 10) {
+      *std::max_element(train.targets().begin(), train.targets().end()) >=
+          cfg.widths.back()) {
     std::cerr << "network widths do not match the data\n";
     exit(1);
   }
