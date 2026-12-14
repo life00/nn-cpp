@@ -36,6 +36,9 @@ public:
   void predict(const std::vector<std::vector<float>> &x,
                std::vector<std::size_t> &out);
 
+  // writes widths, acts, then w_j0 w_j1 .. per neuron as text
+  bool save(const std::string &path) const;
+
 private:
   static bool fail(const std::string &msg);
   static bool check(const std::vector<std::size_t> &widths,

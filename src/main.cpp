@@ -14,6 +14,7 @@ struct Config {
   std::string test_pixels;
   std::string train_predictions;
   std::string test_predictions;
+  std::string weights;
   float val_share = 0;
   std::size_t seed = 0;
   std::size_t epochs = 0;
@@ -31,6 +32,7 @@ int main() {
       .test_pixels = "data/fashion_mnist_test_vectors.csv",
       .train_predictions = "train_predictions.csv",
       .test_predictions = "test_predictions.csv",
+      .weights = "weights.txt",
       .val_share = 0.0f,
       // training parameters
       .seed = 42,
@@ -126,7 +128,8 @@ int main() {
   net.predict(test.features(), test_pred);
 
   if (!Dataset::save_predictions(cfg.train_predictions, train_pred) ||
-      !Dataset::save_predictions(cfg.test_predictions, test_pred)) {
+      !Dataset::save_predictions(cfg.test_predictions, test_pred) ||
+      !net.save(cfg.weights)) {
     exit(1);
   }
 

@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
+#include <fstream>
 #include <iostream>
 
 Network::Network(const std::vector<std::size_t> &widths,
@@ -139,6 +140,31 @@ void Network::predict(const std::vector<std::vector<float>> &x,
     out.push_back(std::size_t(std::max_element(y[L].begin(), y[L].end()) -
                               y[L].begin())); // argmax_j y_j
   }
+}
+
+bool Network::save(const std::string &path) const {
+  std::ofstream out(path);
+  if (!out) {
+    return fail(path + ": cannot open");
+  }
+  out.precision(9);
+  for (std::size_t l = 0; l < widths.size(); ++l) {
+    out << widths[l] << (l + 1 < widths.size() ? ' ' : '\n');
+  }
+  for (std::size_t l = 1; l < widths.size(); ++l) {
+    out << int(sigma[l]) << (l + 1 < widths.size() ? ' ' : '\n');
+  }
+  for (std::size_t l = 1; l < widths.size(); ++l) {
+    for (std::size_t j = 0; j < widths[l]; ++j) {
+      out << b[l][j];
+      for (const float w_ji : w[l][j]) {
+        out << ' ' << w_ji;
+      }
+      out << '\n';
+    }
+  }
+  out.close();
+  return out ? true : fail(path + ": write failed");
 }
 
 bool Network::fail(const std::string &msg) {
